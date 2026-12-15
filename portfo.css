@@ -10,6 +10,8 @@
 .post:has(.fkp) .signature_div{display:none!important}
 .post:has(.fkp){grid-template-columns:1fr!important}
 .post:has(.fkp) .post_message{width:auto!important;max-width:none!important;margin-left:0!important;flex:1 1 100%!important;grid-column:1/-1!important}
+/* le conteneur .ms du thème (width:542px, texte justifié) est libéré dans ces messages seulement */
+.post:has(.fkp) .ms{width:auto!important;max-width:100%!important;text-align:left!important}
 
 
 /* — POLICE — */
