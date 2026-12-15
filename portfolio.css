@@ -1,0 +1,158 @@
+/* =========================================================
+   PORTFOLIO + VAULT
+   credits to fraktsiya for gettogether (do not steal)
+   import : @import url(https://cdn.jsdelivr.net/gh/thefraktsiya/gt@main/portfolio.css);
+   ========================================================= */
+
+
+/* — MASQUER LE PROFIL ET LA SIGNATURE DU MESSAGE — */
+.post:has(.fkp) .post_profile,
+.post:has(.fkp) .signature_div{display:none!important}
+.post:has(.fkp){grid-template-columns:1fr!important}
+.post:has(.fkp) .post_message{width:auto!important;max-width:none!important;margin-left:0!important;flex:1 1 100%!important;grid-column:1/-1!important}
+
+
+/* — POLICE — */
+@font-face{font-family:'DrukWide';src:url(https://cdn.jsdelivr.net/gh/thefraktsiya/krunthep@main/DrukWide-Heavy.ttf) format('truetype');font-weight:900;font-display:swap}
+html{scroll-behavior:smooth}
+
+
+/* — RÉGLAGES —
+   --c1 / --c2 / --c3 : les 3 accents, modifiables dans le HTML
+   (style="--c1:...;--c2:...;--c3:..." sur la div .fkp).
+   Par défaut : les couleurs du thème.
+   --grad : le dégradé commun, utilisé partout. */
+.fkp{
+  --c1:var(--accentClr,#b79367);
+  --c2:var(--gr5,#9D6271);
+  --c3:var(--gr2,#75957F);
+  --grad:linear-gradient(120deg,var(--c1),var(--c2),var(--c3),var(--c1));
+  --bx:var(--neutralCont,#fffaf8);
+  --cd:var(--neutral,#f1ebe9);
+  --fr:var(--neutralDark,#d9d4cd);
+  --tx:var(--textColor,#757373);
+  --ti:var(--contrastLight,#6d564e);
+  --ln:var(--border,1px solid #c9c2bb);
+  max-width:840px;margin:20px auto 0;
+  font-family:var(--fontmain,'Nunito',sans-serif);
+  text-align:left;color:var(--tx)
+}
+
+
+/* — CADRE (épaisseur du bord animé = padding du :before) — */
+.fkp-frame{position:relative;padding:9px;border-radius:22px;background:var(--fr);box-shadow:var(--shadowBox,0 0 20px #23265730)}
+.fkp-frame:before{content:'';position:absolute;inset:0;padding:2px;border-radius:inherit;background:var(--grad);background-size:300% 300%;animation:fkpGrad 8s ease infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+
+
+/* — BOX — */
+.fkp-box{position:relative;background:var(--bx);border:var(--ln);border-radius:14px;padding:34px 30px 8px;overflow:hidden}
+.fkp-box>*:not(.fkp-corner){position:relative;z-index:1}
+
+
+/* — IMAGE DU COIN (dégradé si pas d'image) — */
+.fkp-corner{position:absolute;top:0;right:0;width:65%;height:280px;background-image:var(--grad);background-size:cover;background-position:center;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at top right,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at top right,#000 0%,transparent 70%);pointer-events:none;z-index:0;animation:fkpFade 1.6s ease backwards}
+
+
+/* — EN-TÊTE — */
+.fkp-head{text-align:center;padding-bottom:22px;margin-bottom:22px;border-bottom:var(--ln);animation:fkpUp .8s ease backwards}
+.fkp-sub{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--c1)}
+.fkp-title{font-family:'DrukWide',Georgia,serif;font-weight:900;font-size:28px;line-height:1.1;text-transform:uppercase;color:var(--ti);margin:8px 0;letter-spacing:1px;animation:fkpTrack 1.2s ease backwards}
+.fkp-grad{background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fkpGrad 5s ease infinite}
+.fkp-desc{font-size:12px;opacity:.85}
+
+
+/* — RÈGLES (portfolio) — */
+.fkp-rules{background:var(--cd);border-radius:10px;padding:6px 18px;margin-bottom:28px;animation:fkpUp .8s .15s ease backwards}
+.fkp-rule{display:flex;align-items:center;gap:16px;padding:11px 0;font-size:11px;line-height:1.5;border-bottom:var(--ln);transition:padding .3s}
+.fkp-rule:last-child{border-bottom:0}
+.fkp-rule:hover{padding-left:6px}
+.fkp-rule b{font-family:'DrukWide',Georgia,serif;font-size:15px;font-weight:900;min-width:34px;background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fkpGrad 5s ease infinite}
+
+
+/* — TEXTE DE PRÉSENTATION (vault) — */
+.fkp-intro{background:var(--cd);border-radius:10px;padding:16px 20px;margin-bottom:28px;font-size:11px;line-height:1.7;text-align:center;animation:fkpUp .8s .15s ease backwards}
+
+
+/* — TITRES DE SECTION — */
+.fkp-tag{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ti);margin-bottom:12px;animation:fkpUp .8s .25s ease backwards}
+.fkp-tag:after{content:'';flex:1;height:1px;background:var(--grad);background-size:300% 100%;animation:fkpGrad 6s ease infinite}
+.fkp-t3{animation-delay:.55s}
+
+
+/* — CARTES — */
+.fkp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.fkp-card{position:relative;background:var(--cd);border-radius:10px;transition:transform .4s,box-shadow .4s;animation:fkpUp .8s .3s ease backwards}
+.fkp-card:nth-child(2){animation-delay:.4s}
+.fkp-card:nth-child(3){animation-delay:.5s}
+.fkp-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.15);z-index:5}
+
+
+/* — INFOBULLE D'APERÇU (seulement si la carte a une image --img) — */
+.fkp-card[style*="--img"]:after{content:'';position:absolute;left:50%;bottom:calc(100% + 12px);width:240px;height:200px;margin-left:-120px;background:var(--img) center/contain no-repeat,var(--bx);border:1px solid var(--c1);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);transition:opacity .35s,transform .35s,visibility .35s;pointer-events:none}
+.fkp-card[style*="--img"]:before{content:'';position:absolute;left:50%;bottom:calc(100% + 6px);margin-left:-6px;border:6px solid transparent;border-top-color:var(--c1);border-bottom:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;pointer-events:none}
+.fkp-card[style*="--img"]:hover:after{opacity:1;visibility:visible;transform:none}
+.fkp-card[style*="--img"]:hover:before{opacity:1;visibility:visible}
+
+
+/* — IMAGE DES CARTES (dégradé animé si pas d'image) — */
+.fkp-img{position:relative;height:120px;border-radius:10px 10px 0 0;overflow:hidden;background:var(--grad);background-size:300% 300%;animation:fkpGrad 8s ease infinite;filter:grayscale(.3);transition:filter .5s}
+.fkp-card:nth-child(2) .fkp-img{animation-delay:-2.5s}
+.fkp-card:nth-child(3) .fkp-img{animation-delay:-5s}
+.fkp-card:hover .fkp-img{filter:none}
+.fkp-pic{position:absolute;inset:0;background-image:var(--img);background-size:cover;background-position:center}
+
+
+/* — STATUTS — */
+.fkp-stat{position:absolute;z-index:2;top:8px;right:8px;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 9px;border-radius:20px;background:rgba(0,0,0,.55);color:#fff}
+.fkp-stat:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;animation:fkpPulse 2s ease-in-out infinite}
+.fkp-stat.libre:before{background:#8fc79a}
+.fkp-stat.reserve:before{background:#d9b26b}
+.fkp-stat.prive:before{background:#d97a7a}
+
+
+/* — TEXTE DES CARTES — */
+.fkp-info{padding:12px 14px 15px;text-align:left}
+.fkp-type{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c1)}
+.fkp-name{font-family:'DrukWide',Georgia,serif;font-weight:900;font-size:11px;line-height:1.3;text-transform:uppercase;text-align:left;color:var(--ti);margin:6px 0 8px;transition:letter-spacing .4s}
+.fkp-card:hover .fkp-name{letter-spacing:.5px}
+.fkp-info p{font-size:11px;line-height:1.5;margin:0 0 10px;text-align:left}
+.fkp-info a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ti);text-decoration:none;padding-bottom:2px;background:var(--grad) left bottom/30% 1px no-repeat;transition:background-size .4s}
+.fkp-info a:hover{background-size:100% 1px}
+.fkp-lock{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.5}
+
+
+/* — PANNEAUX DE CODE (portfolio) — */
+.fkp-codes{margin-bottom:28px;animation:fkpUp .8s .6s ease backwards}
+.fkp-empty{background:var(--cd);border:1px dashed var(--neutralGris,#d3c9c4);border-radius:10px;padding:18px;text-align:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+.fkp-codes:has(.fkp-panel:target) .fkp-empty{display:none}
+.fkp-panel{display:none;scroll-margin-top:30px;background:var(--cd);border:var(--ln);border-radius:10px;padding:16px 18px;text-align:left}
+.fkp-panel:target{display:block;animation:fkpOpen .6s ease}
+.fkp-ph{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px}
+.fkp-ph .fkp-name{margin-bottom:0;font-size:14px}
+.fkp-close{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c1);text-decoration:none;opacity:.8;transition:opacity .3s}
+.fkp-close:hover{opacity:1}
+.fkp-panel textarea{display:block;width:100%;height:170px;box-sizing:border-box;background:var(--neutralSced,#fffbfa);color:var(--tx);border:var(--ln);border-radius:8px;padding:12px;font-family:monospace;font-size:11px;line-height:1.5;resize:vertical;outline:none}
+.fkp-panel textarea:focus{border-color:var(--c1)}
+.fkp-note{font-size:9px;letter-spacing:1px;opacity:.7;margin-top:8px;text-align:right}
+
+
+/* — LIEN ENTRE LES DEUX POSTS — */
+.fkp-more{display:block;text-align:center;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ti);text-decoration:none;margin:-6px 0 26px;opacity:.75;transition:opacity .3s,letter-spacing .3s}
+.fkp-more:hover{opacity:1;letter-spacing:4px}
+
+
+/* — CRÉDITS (hors des box) — */
+.fkp-credit{max-width:840px;margin:12px auto 20px;text-align:center;font-family:var(--fontmain,'Nunito',sans-serif);font-size:9px;letter-spacing:2px;opacity:.75;color:var(--textColor,#757373)}
+
+
+/* — ANIMATIONS — */
+@keyframes fkpUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fkpOpen{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes fkpTrack{from{opacity:0;letter-spacing:10px}to{opacity:1;letter-spacing:1px}}
+@keyframes fkpPulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes fkpGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes fkpFade{from{opacity:0}to{opacity:.35}}
+
+
+/* — PETITS ÉCRANS — */
+@media (max-width:700px){.fkp-grid{grid-template-columns:1fr 1fr}}
