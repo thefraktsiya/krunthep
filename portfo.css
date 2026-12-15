@@ -89,6 +89,12 @@ html{scroll-behavior:smooth}
 .fkp-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.15);z-index:5}
 
 
+/* — ZONE QUI DÉFILE (scroll invisible) —
+   hauteur visible réglable dans le HTML : style="--h:540px" sur la div .fkp-scroll */
+.fkp-scroll{max-height:var(--h,540px);overflow-y:auto;overflow-x:hidden;margin:0 -6px 28px;padding:6px 6px 30px;scrollbar-width:none;-ms-overflow-style:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),transparent)}
+.fkp-scroll::-webkit-scrollbar{display:none}
+.fkp-scroll .fkp-grid{margin-bottom:0}
+
 /* — IMAGE DES CARTES (dégradé animé si pas d'image) — */
 .fkp-img{position:relative;height:120px;border-radius:10px 10px 0 0;overflow:hidden;background:var(--grad);background-size:300% 300%;animation:fkpGrad 8s ease infinite;filter:grayscale(.3);transition:filter .5s}
 .fkp-card:nth-child(2) .fkp-img{animation-delay:-2.5s}
